@@ -1,20 +1,24 @@
-<script>
-  import { onMount, onDestroy } from 'svelte';
+<script lang="ts">
+  import { innerWidth } from "svelte/reactivity/window";
+  import SlideController, {
+    type SlideEntry,
+  } from "../lib/SlideController.svelte";
+  import { Slide } from "../lib/Slide";
+  import SampleSlide from "../lib/slides/SampleSlide.svelte";
 
-  let isMobile = $state(true);
+  // Defaults to true during SSR when innerWidth.current is undefined
+  const isMobile = $derived((innerWidth.current ?? 0) <= 600);
 
-  function updateViewportCheck() {
-    isMobile = window.innerWidth <= 600;
-  }
-
-  onMount(() => {
-    updateViewportCheck();
-    window.addEventListener('resize', updateViewportCheck);
-  });
-
-  onDestroy(() => {
-    window.removeEventListener('resize', updateViewportCheck);
-  });
+  const deck: SlideEntry[] = [
+    {
+      slide: new Slide({
+        id: "genre",
+        bgColor: "#1e1b4b",
+        audioSrc: "",
+      }),
+      component: SampleSlide,
+    },
+  ];
 </script>
 
 {#if isMobile}
@@ -24,14 +28,12 @@
     class="relative h-dvh w-full select-none overflow-hidden"
     style="background-color: #121212; -webkit-tap-highlight-color: transparent;"
   >
-    <!-- {#key currentSlide.id} -->
-    <!--   <div bind:this={slideEl} class="h-full w-full"> -->
-    <!--     <ActiveSlideComponent /> -->
-    <!--   </div> -->
-    <!-- {/key} -->
+    <SlideController entries={deck} />
   </div>
 {:else}
-  <div class="flex h-dvh w-full flex-col items-center justify-center bg-neutral-950 px-6 text-center text-white">
+  <div
+    class="flex h-dvh w-full flex-col items-center justify-center bg-neutral-950 px-6 text-center text-white"
+  >
     <h1 class="text-xl font-bold">You're not supposed to be here...</h1>
     <p class="mt-2 max-w-xs text-sm text-neutral-400">
       Open this on your mobile phone pls!
