@@ -116,14 +116,7 @@
             ".title, .top-heart, .bottom-heart",
             { opacity: 0, duration: 2 },
             ">0.001",
-          )
-          .addPause()
-
-          // 3
-          .to(".title, .top-heart, .bottom-heart", {
-            opacity: 0,
-            duration: 0.5,
-          });
+          );
       },
       // Exit animation registered in init()
       () =>
