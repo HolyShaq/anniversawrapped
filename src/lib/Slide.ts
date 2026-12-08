@@ -28,17 +28,23 @@ export class Slide {
 
   init(
     rootEl: HTMLElement,
-    buildTimeline: (tl: gsap.core.Timeline, addIdle: (tween: gsap.core.Tween) => void) => void,
+    buildTimeline: (tl: gsap.core.Timeline, addIdle: (tween: gsap.core.Tween) => gsap.core.Tween) => void,
     exitBuilder?: ExitBuilder
   ) {
     this.rootEl = rootEl;
     this.exitBuilder = exitBuilder ?? null;
 
     this.ctx = gsap.context(() => {
-      this.timeline = gsap.timeline({ paused: true });
+      this.timeline = gsap.timeline({
+        paused: true, defaults: {
+          duration: 0.45,
+          ease: "power2.out",
+        }
+      });
 
-      const addIdle = (tween: gsap.core.Tween) => {
+      const addIdle = (tween: gsap.core.Tween): gsap.core.Tween => {
         this.idleTweens.push(tween);
+        return tween;
       };
 
       buildTimeline(this.timeline, addIdle);
@@ -65,11 +71,15 @@ export class Slide {
     return false;
   }
 
+  killIdles() {
+    this.idleTweens.forEach((t) => t.kill());
+    this.idleTweens = [];
+  }
+
   exit(customExit?: ExitBuilder): Promise<void> {
     this.isExiting = true;
     this.timeline?.pause();
-    this.idleTweens.forEach((t) => t.kill());
-    this.idleTweens = [];
+    this.killIdles();
 
     const builder =
       customExit ??

@@ -4,6 +4,7 @@
     type SlideEntry,
   } from "../lib/SlideController.svelte";
   import { Slide } from "../lib/Slide";
+  import Intro from "../lib/slides/Intro.svelte";
   import SampleSlide from "../lib/slides/SampleSlide.svelte";
 
   // Defaults to true during SSR when innerWidth.current is undefined
@@ -12,8 +13,16 @@
   const deck: SlideEntry[] = [
     {
       slide: new Slide({
-        id: "genre",
-        bgColor: "#1e1b4b",
+        id: "intro",
+        bgColor: "#0D1B1E",
+        audioSrc: "",
+      }),
+      component: Intro,
+    },
+    {
+      slide: new Slide({
+        id: "next",
+        bgColor: "#f4afb4ff",
         audioSrc: "",
       }),
       component: SampleSlide,
@@ -25,8 +34,8 @@
   <div
     role="button"
     tabindex="0"
-    class="relative h-dvh w-full select-none overflow-hidden"
-    style="background-color: #121212; -webkit-tap-highlight-color: transparent;"
+    class="bg-ink-black relative h-dvh w-full select-none overflow-hidden"
+    style="-webkit-tap-highlight-color: transparent;"
   >
     <SlideController entries={deck} />
   </div>
