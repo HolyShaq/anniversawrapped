@@ -118,7 +118,7 @@
             ">0.001",
           );
       },
-      // Exit animation registered in init()
+      // Exit animation
       () =>
         gsap.timeline().to(".title, .top-heart, .bottom-heart", {
           y: -28,

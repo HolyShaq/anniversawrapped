@@ -8,10 +8,13 @@
     component: Component<{ slide: Slide }>;
   }
 
-  let { entries }: { entries: SlideEntry[] } = $props();
+  let {
+    entries,
+    startIndex = 0,
+  }: { entries: SlideEntry[]; startIndex: number } = $props();
 
   let stageEl: HTMLElement | null = $state(null);
-  let currentIndex = $state(0);
+  let currentIndex = $state(startIndex);
   let isTransitioning = $state(false);
 
   // Audio state
@@ -178,7 +181,7 @@
   aria-label="Advance presentation"
   onclick={handleStageTap}
   onkeydown={(event) => {
-    if ((event.key === ' ' || event.code === 'Space') && !event.repeat) {
+    if ((event.key === " " || event.code === "Space") && !event.repeat) {
       event.preventDefault();
       handleStageTap();
     }
