@@ -5,12 +5,13 @@
   } from "../lib/SlideController.svelte";
   import { Slide } from "../lib/Slide";
   import Intro from "../lib/slides/Intro.svelte";
-  import SampleSlide from "../lib/slides/SampleSlide.svelte";
   import Title from "../lib/slides/Title.svelte";
     import PostTitle from "../lib/slides/PostTitle.svelte";
     import Dates from "#lib/slides/Dates.svelte";
     import PhotoBooth from "#lib/slides/PhotoBooth.svelte";
     import Sad from "#lib/slides/Sad.svelte";
+    import Asf from "#lib/slides/Asf.svelte";
+    import Fit from "#lib/slides/Fit.svelte";
 
   // Defaults to true during SSR when innerWidth.current is undefined
   const isMobile = $derived((innerWidth.current ?? 0) <= 600);
@@ -64,6 +65,22 @@
       }),
       component: Sad,
     },
+    {
+      slide: new Slide({
+        id: "asf",
+        bgColor: "#0D1B1E",
+        audioSrc: "",
+      }),
+      component: Asf,
+    },
+    {
+      slide: new Slide({
+        id: "fit",
+        bgColor: "#0D1B1E",
+        audioSrc: "",
+      }),
+      component: Fit,
+    },
   ];
 </script>
 
@@ -74,7 +91,7 @@
     class="bg-ink-black relative h-dvh w-full select-none overflow-hidden"
     style="-webkit-tap-highlight-color: transparent;"
   >
-    <SlideController startIndex={5} entries={deck} />
+    <SlideController startIndex={6} entries={deck} />
   </div>
 {:else}
   <div

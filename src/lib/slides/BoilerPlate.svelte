@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount } from "svelte";
   import { Slide } from "../Slide";
+  import gsap from "gsap";
 
   let { slide }: { slide: Slide } = $props();
   let rootEl: HTMLElement;
