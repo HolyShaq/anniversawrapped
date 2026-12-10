@@ -102,7 +102,7 @@
           .addPause()
           .to(".viewport", {
             scale: 1,
-            x: "-=210px",
+            x: "-=214px",
             duration: 0.8,
             ease: "power2.inOut",
           })
