@@ -106,8 +106,10 @@
           })
           .to(".camera", { rotate: "10deg", ease: "none", duration: 0.8 }, "<")
           .to(".flash", { opacity: 1, duration: 0.1 }, ">-.0.5")
-          .to(".flash", { opacity: 0, duration: 4, delay: 0.5 })
-          .set(".container, .container-2, .camera", { display: "none" }, "<"),
+          .to(".flash", { opacity: 0, duration: 2, delay: 0.5 })
+          .set(".container, .container-2, .camera", { display: "none" }, "<")
+          .set(rootEl, { background: "#0D1B1E" }, "<")
+          .set(".next-slide", { display: "grid" }, "<"),
     );
 
     slide.enter();
@@ -119,6 +121,22 @@
 </script>
 
 <div bind:this={rootEl} class="relative size-full">
+  <div
+    class="next-slide hidden bg-ink-black absolute inset-0 size-full place-items-center"
+  >
+    <h1
+      class="text-center font-bold text-5xl font-sans uppercase text-steel-blue tracking-normal"
+    >
+      Say
+      <span
+        class="count text-tea-green tracking-normal font-extraboldbold text-5xl"
+      >
+        cheese
+      </span>
+      !
+    </h1>
+  </div>
+
   <div class="flash opacity-0 absolute inset-0 bg-amber-50 z-20"></div>
 
   <div
