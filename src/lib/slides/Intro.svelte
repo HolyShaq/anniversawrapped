@@ -161,7 +161,7 @@
       </div>
 
       <h1
-        class="title text-center font-extrabold text-4xl font-sans uppercase text-white tracking-[.5rem]"
+        class="title text-center font-extrabold text-4xl font-sans uppercase text-white tracking-[.3rem]"
       >
         Happy<br />Anniversary!
       </h1>

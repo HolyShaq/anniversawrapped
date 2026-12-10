@@ -61,7 +61,8 @@
         );
 
         tl.from(".weve-had", { opacity: 0, y: "110%", duration: 1 }, "<")
-          .from(".specific", { opacity: 0, y: "110%", duration: 1, delay: 0.5 })
+          .addPause()
+          .from(".specific", { opacity: 0, y: "110%", duration: 1 })
           .to(".container", { y: "-10%", duration: 0.8 }, "<")
           .addPause()
 

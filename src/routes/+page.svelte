@@ -12,6 +12,8 @@
     import Sad from "#lib/slides/Sad.svelte";
     import Asf from "#lib/slides/Asf.svelte";
     import Fit from "#lib/slides/Fit.svelte";
+    import Exit from "#lib/slides/Exit.svelte";
+    import TrueExit from "#lib/slides/TrueExit.svelte";
 
   // Defaults to true during SSR when innerWidth.current is undefined
   const isMobile = $derived((innerWidth.current ?? 0) <= 600);
@@ -81,6 +83,22 @@
       }),
       component: Fit,
     },
+    {
+      slide: new Slide({
+        id: "exit",
+        bgColor: "#C3DBC5",
+        audioSrc: "",
+      }),
+      component: Exit,
+    },
+    {
+      slide: new Slide({
+        id: "true",
+        bgColor: "#f4afb4ff",
+        audioSrc: "",
+      }),
+      component: TrueExit,
+    },
   ];
 </script>
 
@@ -91,7 +109,7 @@
     class="bg-ink-black relative h-dvh w-full select-none overflow-hidden"
     style="-webkit-tap-highlight-color: transparent;"
   >
-    <SlideController startIndex={6} entries={deck} />
+    <SlideController startIndex={0} entries={deck} />
   </div>
 {:else}
   <div

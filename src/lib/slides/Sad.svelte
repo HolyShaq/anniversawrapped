@@ -40,7 +40,7 @@
           .from(".downs", { x: "590px", duration: 3, ease: "expo.in" }, "<")
           .addPause();
 
-        tl.from(".we-had-arguments", { opacity: 0, y: "110%", duration: 1 })
+        tl.from(".we-had-arguments, .count", { opacity: 0, y: "110%", duration: 1 })
           .to(
             ".but, .ellipsis, .downs",
             {
@@ -52,13 +52,13 @@
           )
           .addPause()
 
-          .to(".we-had, .argument", {
+          .to(".we-had, .count, .argument", {
             opacity: 0,
             y: "10",
             duration: 0.5,
           })
           .from(
-            ".and-went, .episode",
+            ".and-went, .episode-count, .episode",
             {
               opacity: 0,
               y: "10",
@@ -71,7 +71,7 @@
       () =>
         gsap
           .timeline()
-          .to(".and-went, .episode, .count", { opacity: 0, duration: 3 }),
+          .to(".and-went, .episode, .episode-count", { opacity: 0, duration: 3 }),
     );
 
     slide.enter();
@@ -120,9 +120,9 @@
   >
     <span class="and-went text-nowrap">And went thru</span>
     <span
-      class="count invisible text-espresso tracking-normal font-extraboldbold text-8xl"
+      class="episode-count text-espresso tracking-normal font-extraboldbold text-8xl"
     >
-      3
+      2
     </span><br />
     <span class="episode">episodes...</span>
   </h1>
