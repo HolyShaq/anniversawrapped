@@ -8,6 +8,7 @@
   import SampleSlide from "../lib/slides/SampleSlide.svelte";
   import Title from "../lib/slides/Title.svelte";
     import PostTitle from "../lib/slides/PostTitle.svelte";
+    import Dates from "#lib/slides/Dates.svelte";
 
   // Defaults to true during SSR when innerWidth.current is undefined
   const isMobile = $derived((innerWidth.current ?? 0) <= 600);
@@ -37,6 +38,22 @@
       }),
       component: PostTitle,
     },
+    {
+      slide: new Slide({
+        id: "dates",
+        bgColor: "#f4dfb4ff",
+        audioSrc: "",
+      }),
+      component: Dates,
+    },
+    {
+      slide: new Slide({
+        id: "titles",
+        bgColor: "#f4dfb4ff",
+        audioSrc: "",
+      }),
+      component: Title,
+    },
   ];
 </script>
 
@@ -47,7 +64,7 @@
     class="bg-ink-black relative h-dvh w-full select-none overflow-hidden"
     style="-webkit-tap-highlight-color: transparent;"
   >
-    <SlideController startIndex={0} entries={deck} />
+    <SlideController startIndex={3} entries={deck} />
   </div>
 {:else}
   <div

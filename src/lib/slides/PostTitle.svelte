@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount } from "svelte";
   import { Slide } from "../Slide";
+  import gsap from "gsap";
 
   let { slide }: { slide: Slide } = $props();
   let rootEl: HTMLElement;
@@ -23,7 +24,10 @@
           .to(".container", { yPercent: "-=17", duration: 0.8 }, "<");
       },
       // Exit
-      () => gsap.timeline(),
+      () =>
+        gsap
+          .timeline()
+          .to(".this-is, .in-five, .smile", { opacity: 0, y: "110%", duration: 0.2 }),
     );
 
     slide.enter();
@@ -54,7 +58,8 @@
       <h1
         class="in-five text-center font-bold text-3xl font-sans uppercase text-ink-black tracking-[.5rem]"
       >
-        in <span class="text-espresso font-extraboldbold">five</span><br/>minutes!
+        in <span class="text-espresso font-extraboldbold">five</span><br
+        />minutes!
       </h1>
 
       <h1
