@@ -4,16 +4,22 @@
     type SlideEntry,
   } from "../lib/SlideController.svelte";
   import { Slide } from "../lib/Slide";
+  import nettles from "../lib/assets/nettles.mp3"
+  import runYourMouth from "../lib/assets/run_your_mouth.mp3"
+  import tangerine from "../lib/assets/tangerine.mp3"
+  import dustBowl from "../lib/assets/dust_bowl.mp3"
+  import welcome2dtq from "../lib/assets/welcome2dtq.mp3"
+  import kalapastangan from "../lib/assets/kalapastangan.mp3"
   import Intro from "../lib/slides/Intro.svelte";
   import Title from "../lib/slides/Title.svelte";
-    import PostTitle from "../lib/slides/PostTitle.svelte";
-    import Dates from "#lib/slides/Dates.svelte";
-    import PhotoBooth from "#lib/slides/PhotoBooth.svelte";
-    import Sad from "#lib/slides/Sad.svelte";
-    import Asf from "#lib/slides/Asf.svelte";
-    import Fit from "#lib/slides/Fit.svelte";
-    import Exit from "#lib/slides/Exit.svelte";
-    import TrueExit from "#lib/slides/TrueExit.svelte";
+  import PostTitle from "../lib/slides/PostTitle.svelte";
+  import Dates from "#lib/slides/Dates.svelte";
+  import PhotoBooth from "#lib/slides/PhotoBooth.svelte";
+  import Sad from "#lib/slides/Sad.svelte";
+  import Asf from "#lib/slides/Asf.svelte";
+  import Fit from "#lib/slides/Fit.svelte";
+  import Exit from "#lib/slides/Exit.svelte";
+  import TrueExit from "#lib/slides/TrueExit.svelte";
 
   // Defaults to true during SSR when innerWidth.current is undefined
   const isMobile = $derived((innerWidth.current ?? 0) <= 600);
@@ -23,7 +29,7 @@
       slide: new Slide({
         id: "intro",
         bgColor: "#0D1B1E",
-        audioSrc: "",
+        audioSrc: tangerine,
       }),
       component: Intro,
     },
@@ -31,7 +37,7 @@
       slide: new Slide({
         id: "title",
         bgColor: "#f4afb4ff",
-        audioSrc: "",
+        audioSrc: tangerine,
       }),
       component: Title,
     },
@@ -39,7 +45,7 @@
       slide: new Slide({
         id: "post-title",
         bgColor: "#C3DBC5",
-        audioSrc: "",
+        audioSrc: tangerine,
       }),
       component: PostTitle,
     },
@@ -47,7 +53,7 @@
       slide: new Slide({
         id: "dates",
         bgColor: "#f4dfb4ff",
-        audioSrc: "",
+        audioSrc: runYourMouth,
       }),
       component: Dates,
     },
@@ -55,7 +61,7 @@
       slide: new Slide({
         id: "photobooth",
         bgColor: "#f4dfb4ff",
-        audioSrc: "",
+        audioSrc: nettles,
       }),
       component: PhotoBooth,
     },
@@ -63,7 +69,7 @@
       slide: new Slide({
         id: "sad",
         bgColor: "#0D1B1E",
-        audioSrc: "",
+        audioSrc: dustBowl,
       }),
       component: Sad,
     },
@@ -71,7 +77,7 @@
       slide: new Slide({
         id: "asf",
         bgColor: "#0D1B1E",
-        audioSrc: "",
+        audioSrc: welcome2dtq,
       }),
       component: Asf,
     },
@@ -79,7 +85,7 @@
       slide: new Slide({
         id: "fit",
         bgColor: "#0D1B1E",
-        audioSrc: "",
+        audioSrc: welcome2dtq,
       }),
       component: Fit,
     },
@@ -87,7 +93,7 @@
       slide: new Slide({
         id: "exit",
         bgColor: "#C3DBC5",
-        audioSrc: "",
+        audioSrc: kalapastangan,
       }),
       component: Exit,
     },
@@ -95,7 +101,7 @@
       slide: new Slide({
         id: "true",
         bgColor: "#f4afb4ff",
-        audioSrc: "",
+        audioSrc: kalapastangan,
       }),
       component: TrueExit,
     },

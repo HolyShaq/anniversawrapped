@@ -71,7 +71,7 @@
       () =>
         gsap
           .timeline()
-          .to(".and-went, .episode, .episode-count", { opacity: 0, duration: 3 }),
+          .to(".and-went, .episode, .episode-count", { opacity: 0, duration: 1 }),
     );
 
     slide.enter();
