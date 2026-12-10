@@ -4,6 +4,7 @@
   import SplitText from "gsap/SplitText";
   import gsap from "gsap";
   import Camera from "#lib/svgs/Camera.svelte";
+  import flash from "#lib/assets/flash_sfx.mp3";
 
   let { slide }: { slide: Slide } = $props();
   let rootEl: HTMLElement;
@@ -34,6 +35,7 @@
   ];
 
   onMount(() => {
+    const flashSfx = new Audio(flash);
     slide.init(
       rootEl,
       // Timeline
@@ -106,7 +108,11 @@
             ease: "power2.out",
           })
           .to(".camera", { rotate: "10deg", ease: "none", duration: 0.8 }, "<")
-          .to(".flash", { opacity: 1, duration: 0.1 }, ">-.0.5")
+          .to(
+            ".flash",
+            { opacity: 1, duration: 0.1, onStart: () => flashSfx.play() },
+            ">-.0.5",
+          )
           .to(".flash", { opacity: 0, duration: 2, delay: 0.5 })
           .set(".container, .container-2, .camera", { display: "none" }, "<")
           .set(rootEl, { background: "#0D1B1E" }, "<")
@@ -185,14 +191,14 @@
 
     <div class="tally flex flex-col gap-0 items-center">
       {#each tally as item}
-        <div class="tally-item flex items-center gap-1 font-bold text-xl">
+        <div class="tally-item flex items-center gap-1 text-xl">
           <h1
-            class="text-center font-bold text-xl font-sans text-ink-black tracking-wide"
+            class="text-center text-xl font-sans text-ink-black tracking-wide"
           >
             {item.label}
           </h1>
           <span
-            class="text-espresso tracking-normal font-extraboldbold text-xl"
+            class="text-espresso tracking-normal font-bold text-xl"
           >
             {item.count}
           </span>

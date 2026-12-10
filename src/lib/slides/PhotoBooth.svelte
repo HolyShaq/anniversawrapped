@@ -7,6 +7,7 @@
   import photoboothC from "../assets/photobooth_3.jpg";
   import photoboothD from "../assets/photobooth_4.jpg";
   import photoboothE from "../assets/photobooth_5.jpg";
+  import whoosh from "../assets/whoosh.mp3";
 
   let { slide }: { slide: Slide } = $props();
   let rootEl: HTMLElement;
@@ -40,6 +41,7 @@
   ];
 
   onMount(() => {
+    const whooshSfx = new Audio(whoosh);
     slide.init(
       rootEl,
       // Timeline
@@ -56,7 +58,12 @@
         })
           .to(
             ".viewport",
-            { x: "690px", duration: 2, ease: "power2.inOut" },
+            {
+              x: "690px",
+              duration: 2,
+              ease: "power2.inOut",
+              onStart: () => whooshSfx.play(),
+            },
             "<+0.05",
           )
           .to(
@@ -127,14 +134,18 @@
               opacity: 0.5,
             },
             "<",
-          )
+          );
       },
       // Exit
       () =>
         gsap
           .timeline()
           .to(".bomb:not(.but), .photobooths", { opacity: 0 })
-          .to(".but", { x:"+1px", y: "-295px", rotate: "0deg", duration: 1 }, "<"),
+          .to(
+            ".but",
+            { x: "+1px", y: "-295px", rotate: "0deg", duration: 1 },
+            "<",
+          ),
     );
 
     slide.enter();
