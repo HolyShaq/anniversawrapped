@@ -37,7 +37,7 @@
 <div bind:this={rootEl} class="grid size-full place-items-center">
   <div class="relative">
     <h1
-      class="anyways absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center font-extrabold text-6xl font-sans uppercase text-ink-black tracking-[.5rem]"
+      class="anyways absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center font-extrabold text-5xl font-sans uppercase text-ink-black tracking-[.5rem]"
     >
       ANYWAYS!
     </h1>
@@ -54,7 +54,7 @@
       <h1
         class="in-five text-center font-bold text-3xl font-sans uppercase text-ink-black tracking-[.5rem]"
       >
-        in <span class="text-espresso font-extraboldbold">five</span> minutes!
+        in <span class="text-espresso font-extraboldbold">five</span><br/>minutes!
       </h1>
 
       <h1

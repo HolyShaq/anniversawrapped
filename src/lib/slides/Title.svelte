@@ -20,7 +20,7 @@
           tl.to(".container", { yPercent: "-=16", duration: 0.8 }, i * 1);
         });
 
-        tl.to(".title-1", { scale: 1.5, repeat: 1, yoyo: true }, ">-1")
+        tl.to(".title-1", { scale: 1.25, repeat: 1, yoyo: true }, ">-1")
           .to(".container", { yPercent: "-=16", duration: 0.8 }, "<")
           .to(".this-is, .your", { opacity: 0, duration: 0.4 }, ">")
           .addPause()
@@ -71,12 +71,15 @@
 
     <div class="relative w-fit">
       <div
-        class="title-2-strike absolute w-full top-1/2 -translate-y-1/2 h-1 bg-white z-10"
+        class="title-2-strike absolute w-full top-1/2 -translate-y-5 h-1 bg-white z-10"
+      ></div>
+      <div
+        class="title-2-strike absolute w-full top-1/2 translate-y-5 h-1 bg-white z-10"
       ></div>
       <h1
         class="title-2 text-center font-extrabold text-3xl font-sans uppercase text-espresso tracking-[.5rem]"
       >
-        ANNIVERSAWRAPPED
+        ANNIVERSA<br/>WRAPPED
       </h1>
     </div>
 
