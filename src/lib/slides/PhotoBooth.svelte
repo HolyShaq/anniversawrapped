@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount } from "svelte";
   import { Slide } from "../Slide";
+  import gsap from "gsap";
   import photoboothA from "../assets/photobooth_1.jpg";
   import photoboothB from "../assets/photobooth_2.jpg";
   import photoboothC from "../assets/photobooth_3.jpg";
@@ -90,7 +91,7 @@
             duration: 1,
             ease: "power2.inOut",
           })
-          .set(".bomb", { visibility: "visible" })
+          .set(".bomb:not(.but)", { visibility: "visible" })
           .set(".container", { visibility: "hidden" })
           .addPause()
           .to(".viewport", {
@@ -107,9 +108,33 @@
             ease: "power2.inOut",
           })
           .addPause();
+
+        tl.to(".bomb", {
+          y: "-=40px",
+          duration: 0.8,
+          ease: "power2.inOut",
+        })
+          .to(
+            ".but",
+            {
+              opacity: 1,
+            },
+            "<+.2",
+          )
+          .to(
+            ".bomb:not(.but), .photobooths",
+            {
+              opacity: 0.5,
+            },
+            "<",
+          )
       },
       // Exit
-      () => gsap.timeline(),
+      () =>
+        gsap
+          .timeline()
+          .to(".bomb:not(.but), .photobooths", { opacity: 0 })
+          .to(".but", { x:"+1px", y: "-295px", rotate: "0deg", duration: 1 }, "<"),
     );
 
     slide.enter();
@@ -154,7 +179,7 @@
         {#each photoboothPictures as picture}
           <div class="flex shrink-0 flex-col gap-4">
             <img
-              class="w-55 h-[673.3px] object-contain border-steel-blue border-4 shadow-2xl rounded-3xl"
+              class="w-55 h-[673.3px] object-cover border-steel-blue border-4 shadow-2xl rounded-3xl"
               src={picture.image}
               alt=""
             />
@@ -168,7 +193,7 @@
     </div>
 
     <div
-      class="bomb absolute invisible rotate-90 top-[80px] right-[40px] text-nowrap"
+      class="bomb invisible absolute rotate-90 top-[80px] right-[40px] text-nowrap"
     >
       <h1
         class="say-cheese text-center font-bold text-5xl font-sans uppercase text-steel-blue tracking-normal"
@@ -180,6 +205,16 @@
           CUTE
         </span>
         !
+      </h1>
+    </div>
+
+    <div
+      class="bomb but absolute opacity-0 rotate-90 top-[390px] right-[220px] text-nowrap"
+    >
+      <h1
+        class="say-cheese text-center font-bold text-5xl font-sans uppercase text-steel-blue tracking-normal"
+      >
+        BUT.
       </h1>
     </div>
   </div>

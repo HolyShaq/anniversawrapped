@@ -10,6 +10,7 @@
     import PostTitle from "../lib/slides/PostTitle.svelte";
     import Dates from "#lib/slides/Dates.svelte";
     import PhotoBooth from "#lib/slides/PhotoBooth.svelte";
+    import Sad from "#lib/slides/Sad.svelte";
 
   // Defaults to true during SSR when innerWidth.current is undefined
   const isMobile = $derived((innerWidth.current ?? 0) <= 600);
@@ -55,6 +56,14 @@
       }),
       component: PhotoBooth,
     },
+    {
+      slide: new Slide({
+        id: "sad",
+        bgColor: "#0D1B1E",
+        audioSrc: "",
+      }),
+      component: Sad,
+    },
   ];
 </script>
 
@@ -65,7 +74,7 @@
     class="bg-ink-black relative h-dvh w-full select-none overflow-hidden"
     style="-webkit-tap-highlight-color: transparent;"
   >
-    <SlideController startIndex={0} entries={deck} />
+    <SlideController startIndex={5} entries={deck} />
   </div>
 {:else}
   <div
